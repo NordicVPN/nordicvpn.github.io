@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 290" fill="none">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2=".83" y2="1"><stop stop-color="#fff"/><stop offset=".27" stop-color="#dcc9ff"/><stop offset=".55" stop-color="#ab7dff"/><stop offset="1" stop-color="#7430ec"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#5027af"/><stop offset=".46" stop-color="#682acf"/><stop offset="1" stop-color="#340d91"/></linearGradient>
+<linearGradient id="shine" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ddaaff" stop-opacity="0"/></linearGradient>
+<radialGradient id="dot" cx=".3" cy=".18" r=".8"><stop stop-color="white"/><stop offset=".38" stop-color="#bca0ff"/><stop offset="1" stop-color="#6714dc"/></radialGradient>
+<filter id="blur" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="12"/></filter>
+<path id="waves" d="M92 114Q212 -1 341 114M135 162Q211 89 298 162M177 206Q213 175 256 206" stroke-width="34" stroke-linecap="round"/>
+<path id="star" d="M0-30 Q4-4 25 0 Q4 4 0 30 Q-4 4-25 0 Q-4-4 0-30" fill="#fff"/>
+</defs>
+<ellipse cx="238" cy="264" rx="97" ry="9" fill="#502399" opacity=".3" filter="url(#blur)"/>
+<g transform="translate(-10 -12) rotate(-13 222 145)">
+<use href="#waves" stroke="#5420ac" opacity=".44" transform="translate(2 26)" filter="url(#blur)"/>
+<use href="#waves" stroke="url(#edge)" transform="translate(2 10)"/>
+<use href="#waves" stroke="url(#top)"/>
+<path d="M82 107Q207-15 347 103M125 155Q211 74 305 153M168 197Q211 158 264 196" stroke="url(#shine)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="217" cy="252" r="22" fill="#411299"/><circle cx="216" cy="245" r="22" fill="url(#dot)"/>
+</g>
+<use href="#star" transform="translate(49 73) rotate(12) scale(.8)"/><use href="#star" transform="translate(355 190) rotate(13) scale(1.2)"/><use href="#star" transform="translate(387 152) scale(.46)"/>
+<path d="M58 183q-14 7-24 19m39-6-9 18M353 33l11-22m6 35 21-12" stroke="#7543dd" stroke-width="5" stroke-linecap="round"/>
+</svg>
