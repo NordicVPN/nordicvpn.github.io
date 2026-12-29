@@ -29,11 +29,12 @@ a:focus-visible{outline:3px solid #936cf8;outline-offset:3px}
 <a id="bot" href="https://t.me/NordicDevs_bot">Открыть в&nbsp;Telegram</a><a id="again" href="https://nordic-vpn.dev/">Попробовать сайт ещё раз</a></div>
 <noscript><a href="https://nordic-vpn.dev/">Перейти на сайт</a></noscript></main>
 <script>
-// Одна постоянная ссылка для соцсетей. Имя сайта меняется только здесь: SITES — по порядку, первый открывшийся у гостя и берём.
-// ?p=/happ/ — страница сайта; остальные метки (utm_*) уходят дальше как есть.
+// Постоянная ссылка на сайт. Адрес сайта меняется только здесь: SITES — по порядку, первый открывшийся у гостя и берём.
+// Одинаковый файл: index.html, go/index.html, 404.html.
+// /happ/ или ?p=/happ/ — страница сайта; остальные метки (utm_*) уходят дальше как есть.
 (function () {
   var SITES = ['https://nordic-vpn.dev'], WAIT = 5000;
-  var q = new URLSearchParams(location.search), p = q.get('p') || '/', $ = function (i) { return document.getElementById(i) };
+  var q = new URLSearchParams(location.search), p = q.get('p') || location.pathname.replace(/^\/go(?=\/|$)|index\.html$/g, '') || '/', $ = function (i) { return document.getElementById(i) };
   q.delete('p'); if (!/^\/[\w\-./]*$/.test(p) || p.indexOf('//') >= 0) p = '/';
   var tail = p + (q.toString() ? '?' + q : '') + location.hash, done = false;
   $('again').href = SITES[0] + tail;
