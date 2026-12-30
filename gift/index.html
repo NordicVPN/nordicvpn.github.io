@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новогодний подарок от Nordic</title><meta name="description" content="VPN в новогодней открытке. До 10 января скидка 25%."><meta name="robots" content="noindex,follow"><link rel="icon" href="/assets/nordic-site-mark.png">
+<link rel="preconnect" href="https://nordic-vpn.dev"><link rel="preload" href="/assets/manrope-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Подарите близким VPN в открытке"><meta property="og:description" content="Впишите имя, а близкий разобьёт лёд и найдёт внутри подписку. До 10 января скидка 25%, от 168 ₽ за 3 месяца."><meta property="og:image" content="https://nordicvpn.github.io/gift/cover.jpg"><meta property="og:url" content="https://nordicvpn.github.io/gift"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Manrope;src:url(/assets/manrope-var-latin.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(/assets/manrope-var-cyrillic.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0400-052F}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light dark;background:light-dark(#f3eeff,#17122a);color:light-dark(#201d32,#f6f3ff)}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));font:500 19px/1.45 Manrope,system-ui,sans-serif;text-align:center}
+main{width:min(430px,100%)}
+img{width:104px;height:104px;border-radius:28px;padding:14px;background:#7c4dff;margin:0 auto 26px;display:block;animation:b 1.5s cubic-bezier(.45,0,.55,1) infinite}
+h1{font-size:clamp(32px,9vw,42px);line-height:1.08;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+p{margin-top:14px;opacity:.78;text-wrap:pretty}
+a{display:block;border-radius:22px;padding:19px 20px;font-weight:800;text-decoration:none;color:inherit}
+#bot{margin-top:28px;background:#7c4dff;color:#fff}
+#again{margin-top:10px;background:light-dark(#e3d8ff,#2b2348)}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid #936cf8;outline-offset:3px}
+.shut img{animation:none}
+[hidden]{display:none}
+@keyframes b{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){img{animation:none}}
+</style></head>
+<body><main id="m"><img src="/assets/nordic-site-mark.png" alt="" width="104" height="104">
+<div id="wait"><h1>Открываем подарки</h1></div>
+<div id="shut" hidden><h1 id="h">Сайт у&nbsp;вас не&nbsp;открылся</h1><p id="t">Всё то&nbsp;же самое есть в&nbsp;Telegram. Первый день бесплатно.</p>
+<a id="bot" href="https://t.me/NordicDevs_bot">Открыть в&nbsp;Telegram</a><a id="again" href="https://nordic-vpn.dev/gift/ny">Попробовать сайт ещё раз</a></div>
+<noscript><a href="https://nordic-vpn.dev/gift/ny">Перейти на сайт</a></noscript></main>
+<script>
+// Постоянная ссылка на сайт. Адрес сайта меняется только здесь: SITES — по порядку, первый открывшийся у гостя и берём.
+// Одинаковый файл: index.html, go/index.html, 404.html.
+// /happ/ или ?p=/happ/ — страница сайта; остальные метки (utm_*) уходят дальше как есть.
+(function () {
+  var SITES = ['https://nordic-vpn.dev'], WAIT = 5000;
+  var q = new URLSearchParams(location.search), p = '/gift/ny', $ = function (i) { return document.getElementById(i) };
+  q.delete('p'); if (!/^\/[\w\-./]*$/.test(p) || p.indexOf('//') >= 0) p = '/';
+  var tail = p + (q.toString() ? '?' + q : '') + location.hash, done = false;
+  $('again').href = SITES[0] + tail;
+  if (!/^ru|^uk|^be|^kk/i.test(navigator.language || 'ru')) {
+    document.documentElement.lang = 'en'; $('wait').innerHTML = '<h1>Opening the gifts</h1>'; $('h').textContent = 'The site did not open for you';
+    $('t').textContent = 'Everything is in Telegram too. The first day is free.'; $('bot').textContent = 'Open in Telegram'; $('again').textContent = 'Try the site again';
+  }
+  function shut() { if (done) return; $('m').className = 'shut'; $('wait').hidden = true; $('shut').hidden = false }
+  function go(i) {
+    if (i >= SITES.length) return shut();
+    var im = new Image(), over = false, t = setTimeout(function () { end(false) }, WAIT);
+    function end(ok) { if (over) return; over = true; clearTimeout(t); if (ok) { done = true; location.replace(SITES[i] + tail) } else go(i + 1) }
+    im.onload = function () { end(true) }; im.onerror = function () { end(false) };
+    im.src = SITES[i] + '/favicon.ico?door=' + Date.now();
+  }
+  go(0);
+  addEventListener('pageshow', function (e) { if (e.persisted) { done = false; shut() } });          // вернулись кнопкой «назад»
+})();
+</script></body></html>
